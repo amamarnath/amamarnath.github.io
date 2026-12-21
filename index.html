@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amarnath V, AI and Data Science undergraduate building generative AI, agentic workflows and retrieval systems. Talk to Byte, his portfolio robot.">
+<meta name="theme-color" content="#d4edfc">
+<!-- Leave empty when the site and API run together. Set to your backend URL (no trailing slash) only if the frontend is hosted separately. -->
+<meta name="byte-static" content="true">
+<title>Amarnath V · AI engineering portfolio</title>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sky.css">
+<link rel="stylesheet" href="css/byte-tour.css?v=6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="nav shell" aria-label="Main">
+    <a class="brand" href="#home" aria-label="Amarnath V, home"><span class="brandmark">av</span><span class="brandname">Amarnath V</span></a>
+    <button id="menu" class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div id="navlinks">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Toolkit</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+    <a class="nav-resume" href="resume.pdf" download><span class="icon" data-icon="download"></span>CV</a>
+  </nav>
+</header>
+
+<main id="main">
+<section id="home" class="hero shell" data-section="home">
+  <div class="hero-copy">
+    <p class="hero-name">Amarnath V · AI &amp; Data Science undergraduate · Coimbatore</p>
+    <h1>AI systems that check their own work.</h1>
+    <p class="lead" data-byte-copy="home">Amar is an Artificial Intelligence and Data Science undergraduate who builds generative AI, agentic workflows and reliable retrieval systems.</p>
+
+    <div class="hero-actions">
+      <a class="btn ghost" href="#projects">See projects</a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/amamarnath" target="_blank" rel="noopener"><span class="icon" data-icon="github"></span>GitHub</a>
+      <a href="https://www.linkedin.com/in/amarnath--v" target="_blank" rel="noopener"><span class="icon" data-icon="linkedin"></span>LinkedIn</a>
+      <a href="mailto:vivekamar88@gmail.com"><span class="icon" data-icon="mail"></span>Email</a>
+    </div>
+  </div>
+
+  <aside class="guide-panel guide-hero" aria-label="Byte narration"><div class="byte guide-bot" aria-hidden="true"></div><button type="button" class="btn primary small byte-start" aria-expanded="false" aria-controls="byte-home-controls">Click me to speak</button><div class="byte-controls" id="byte-home-controls" role="group" aria-label="Byte playback" hidden><button type="button" class="btn ghost small" data-byte-stop>Stop</button><button type="button" class="btn primary small" data-byte-restart>Start over</button></div><p class="byte-audio-note sr-only" role="status"></p></aside>
+</section>
+
+<section id="about" class="block shell scene flip" data-section="about">
+<aside class="guide-panel " aria-label="Byte narration"><div class="byte guide-bot" aria-hidden="true"></div><button type="button" class="btn primary small byte-start" aria-expanded="false" aria-controls="byte-about-controls">Click me to speak</button><div class="byte-controls" id="byte-about-controls" role="group" aria-label="Byte playback" hidden><button type="button" class="btn ghost small" data-byte-stop>Stop</button><button type="button" class="btn primary small" data-byte-restart>Start over</button></div><p class="byte-audio-note sr-only" role="status"></p></aside>
+<div class="scene-copy">
+  <h2>Curiosity, code, and a habit of testing things.</h2>
+  <div class="about-cols">
+    <p class="body-lg" data-byte-copy="about">He studies at Hindusthan Institute of Technology in Coimbatore, and he enjoys building practical AI systems, then testing how reliable they really are. His goal is to work as an AI engineer.</p>
+    <div>
+      <p>I’m interested in the engineering after the first model response: how to recover when a source is missing, keep useful context across sessions, and report uncertainty instead of hiding it.</p>
+      <a class="textlink" href="resume.pdf" download><span class="icon" data-icon="download"></span>Download my CV</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="projects" class="block shell scene" data-section="projects">
+<aside class="guide-panel " aria-label="Byte narration"><div class="byte guide-bot" aria-hidden="true"></div><button type="button" class="btn primary small byte-start" aria-expanded="false" aria-controls="byte-projects-controls">Click me to speak</button><div class="byte-controls" id="byte-projects-controls" role="group" aria-label="Byte playback" hidden><button type="button" class="btn ghost small" data-byte-stop>Stop</button><button type="button" class="btn primary small" data-byte-restart>Start over</button></div><p class="byte-audio-note sr-only" role="status"></p></aside>
+<div class="scene-copy">
+  <div class="block-head"><h2>Projects</h2><p data-byte-copy="projects">Start with Deep Research Agent. It picks how deeply to search, links findings to specific passages, and removes unsupported claims.</p><a class="btn ghost small" data-byte-video href="research-overview.html">Watch Byte explain the research agent</a></div>
+
+  <article class="featured" id="research">
+    <div class="feature-copy">
+      <p class="release"><span class="live-dot"></span>v2.0.0 beta · released</p>
+      <h3>Deep Research Agent</h3>
+      <p>Most research chatbots can attach links. The harder part is checking whether a passage actually supports the sentence next to it. He built this agent to review each claim before reporting it and keep useful context across research sessions.</p>
+      <ul class="facts">
+        <li>Adaptive routing and bounded corrective searches</li>
+        <li>Persistent conversation and user memory in SQLite</li>
+        <li>Claim-level citation review and live activity streaming</li>
+        <li>34 offline regression tests passed in an isolated environment. Live API quotas and source quality remain limitations.</li>
+      </ul>
+      <dl class="work-notes"><div><dt>How it works</dt><dd>LangGraph routes each question to direct, quick, standard, or deep research. A coverage check can trigger a bounded follow-up search.</dd></div><div><dt>When evidence falls short</dt><dd>Unsupported findings are removed. If no findings survive review, the agent can return attributed excerpts instead of an unsupported report.</dd></div></dl>
+      <div class="tags"><span>Python</span><span>LangGraph</span><span>SQLite</span><span>Pydantic</span><span>LLM APIs</span></div>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/amamarnath/deep-research-agent" target="_blank" rel="noopener"><span class="icon" data-icon="github"></span>View repository</a>
+        <button class="btn ghost" data-ask-q="Explain the Deep Research Agent architecture and memory"><span class="icon" data-icon="sparkle"></span>Ask Byte about it</button>
+      </div>
+    </div>
+    <div class="pipeline" id="pipeline" aria-label="How the research agent works. Select a step to learn more.">
+      <p class="pipe-title">How one question flows through it</p>
+      <ol class="steps">
+        <li><button type="button" data-step="0" class="on"><b>Question + memory</b></button></li>
+        <li><button type="button" data-step="1"><b>Adaptive planner</b></button></li>
+        <li><button type="button" data-step="2"><b>Web search</b></button></li>
+        <li><button type="button" data-step="3"><b>Rank and evaluate evidence</b></button></li>
+        <li><button type="button" data-step="4"><b>Synthesis</b></button></li>
+        <li><button type="button" data-step="5"><b>Citation review</b></button></li>
+      </ol>
+      <p class="step-detail" id="step-detail" aria-live="polite"></p>
+    </div>
+  </article>
+
+  <section class="research-demo" id="research-demo" aria-labelledby="demo-title">
+  <header class="demo-head"><div><p class="guide-kicker">Interactive walkthrough · ~20 seconds</p><h3 id="demo-title">Watch the agent work</h3></div><button type="button" class="btn primary small" id="demo-play">Play walkthrough</button></header>
+  <p class="demo-intro">A sample run based on the V2 workflow. It uses illustrative evidence, not a live search.</p>
+  <p class="demo-question"><strong>Question:</strong> Does the local research assistant remember past conversations, and does its citation review guarantee accuracy?</p>
+  <ol class="demo-steps" aria-label="Walkthrough steps">
+    <li><button type="button" aria-current="step" aria-controls="demo-stage" data-demo-step="0">1. Plan</button></li>
+    <li><button type="button" aria-controls="demo-stage" data-demo-step="1">2. Gather evidence</button></li>
+    <li><button type="button" aria-controls="demo-stage" data-demo-step="2">3. Review claims</button></li>
+    <li><button type="button" aria-controls="demo-stage" data-demo-step="3">4. Publish</button></li>
+  </ol>
+  <div class="demo-stage" id="demo-stage" aria-live="polite">
+    <div class="demo-frame" data-demo-frame="0"><p class="guide-kicker">Planning</p><h4>Separate the question into two checks.</h4><p>Look for how conversations are stored, then check what the citation review can and cannot establish.</p></div>
+    <div class="demo-frame" data-demo-frame="1" hidden><p class="guide-kicker">Evidence found</p><h4>Assign stable IDs to supporting passages.</h4><p><span class="demo-tag">P1</span> Sessions and conversation history are stored in SQLite.</p><p><span class="demo-tag">P2</span> Automated reviews can produce false positives or negatives.</p></div>
+    <div class="demo-frame" data-demo-frame="2" hidden><p class="guide-kicker">Citation review</p><h4>Check each claim against its passage.</h4><p><span class="demo-tag good">Kept</span> The assistant stores conversation history locally. <strong>[P1]</strong></p><p><span class="demo-tag dropped">Dropped</span> Citation review guarantees every answer is accurate. <strong>[P2 does not support this]</strong></p></div>
+    <div class="demo-frame" data-demo-frame="3" hidden><p class="guide-kicker">Reviewed answer</p><h4>Publish what the evidence supports.</h4><p>Yes. The assistant keeps conversation history in SQLite <strong>[P1]</strong>. Its automated citation review is helpful, but it is not a guarantee of accuracy <strong>[P2]</strong>.</p><a class="textlink" href="https://github.com/amamarnath/deep-research-agent" target="_blank" rel="noopener">See the V2 implementation on GitHub</a></div>
+  </div>
+</section>
+  <div class="rows">
+    <article class="row-project">
+      <div><h3>Edu Core</h3><p class="kind">Full stack development</p></div>
+      <div class="project-detail"><p>Edu Core brings coursework into one place for students and teachers. Course pages provide materials, students submit assignments, and educators can track progress within the same workflow.</p><p><strong>Design focus:</strong> Keep the path from finding a course to submitting work easy to follow.</p></div>
+      <button class="textlink" data-ask-q="Explain Edu Core"><span class="icon" data-icon="sparkle"></span>Ask Byte</button>
+    </article>
+    <article class="row-project">
+      <div><h3>Traffic Management System</h3><p class="kind">Data processing, traffic analytics</p></div>
+      <div class="project-detail"><p>This project processes vehicle and traffic-flow data so congestion patterns are easier to see. It combines monitoring, signal control, and analysis to support signal-timing decisions.</p><p><strong>Design focus:</strong> Turn raw traffic observations into information that can guide a timing adjustment.</p></div>
+      <button class="textlink" data-ask-q="Explain the Traffic Management System"><span class="icon" data-icon="sparkle"></span>Ask Byte</button>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="skills" class="block shell scene flip" data-section="skills">
+<aside class="guide-panel " aria-label="Byte narration"><div class="byte guide-bot" aria-hidden="true"></div><button type="button" class="btn primary small byte-start" aria-expanded="false" aria-controls="byte-skills-controls">Click me to speak</button><div class="byte-controls" id="byte-skills-controls" role="group" aria-label="Byte playback" hidden><button type="button" class="btn ghost small" data-byte-stop>Stop</button><button type="button" class="btn primary small" data-byte-restart>Start over</button></div><p class="byte-audio-note sr-only" role="status"></p></aside>
+<div class="scene-copy">
+  <div class="block-head"><h2>Toolkit</h2><p data-byte-copy="skills">Here's what holds the research agent together: Python and LangGraph run the workflow, Pydantic checks the model's output format, and SQLite keeps session context between visits.</p></div>
+  <div class="toolkit">
+    <div class="tk-group"><h3>Generative and agentic AI</h3><div class="chips"><button data-ask-q="How has Amar used LLMs?">LLMs</button><button data-ask-q="How has Amar used RAG?">RAG</button><button data-ask-q="How has Amar used LangChain?">LangChain</button><button data-ask-q="How has Amar used LangGraph?">LangGraph</button><button data-ask-q="What is Amar's experience with prompt engineering?">Prompt engineering</button><button data-ask-q="How does Amar evaluate LLM systems?">LLM evaluation</button></div></div>
+    <div class="tk-group"><h3>Machine learning</h3><div class="chips"><button data-ask-q="What is Amar's machine learning experience?">Machine learning</button><button data-ask-q="What is Amar's deep learning experience?">Deep learning</button><button data-ask-q="How has Amar used PyTorch?">PyTorch</button><button data-ask-q="Tell me about Amar's fine-tuning experiment">Model fine-tuning</button></div></div>
+    <div class="tk-group"><h3>Programming and backend</h3><div class="chips"><button data-ask-q="How does Amar use Python?">Python</button><button data-ask-q="How does Amar use SQL?">SQL</button><button data-ask-q="What REST APIs has Amar built?">REST APIs</button><button data-ask-q="How has Amar used FastAPI?">FastAPI</button></div></div>
+    <div class="tk-group"><h3>Engineering and data</h3><div class="chips"><button data-ask-q="How does Amar use Git?">Git</button><button data-ask-q="How does Amar use Docker?">Docker</button><button data-ask-q="How has Amar used SQLite?">SQLite</button><button data-ask-q="How has Amar used vector databases?">Vector databases</button></div></div>
+  </div>
+</div>
+</section>
+
+<section id="education" class="block shell scene" data-section="education">
+<aside class="guide-panel " aria-label="Byte narration"><div class="byte guide-bot" aria-hidden="true"></div><button type="button" class="btn primary small byte-start" aria-expanded="false" aria-controls="byte-education-controls">Click me to speak</button><div class="byte-controls" id="byte-education-controls" role="group" aria-label="Byte playback" hidden><button type="button" class="btn ghost small" data-byte-stop>Stop</button><button type="button" class="btn primary small" data-byte-restart>Start over</button></div><p class="byte-audio-note sr-only" role="status"></p></aside>
+<div class="scene-copy">
+  <h2>Education</h2><p data-byte-copy="education">His expected graduation year is 2027 and his listed CGPA is 7.56 out of 10.</p>
+  <ol class="timeline">
+    <li><time>2023 – 2027 <small>expected</small></time><div><h3>B.Tech. Artificial Intelligence and Data Science</h3><p>Hindusthan Institute of Technology, Coimbatore</p></div><p class="grade"><strong>7.56</strong> CGPA</p></li>
+    <li><time>2021 – 2023</time><div><h3>Higher Secondary Education</h3><p>A.S.S Matric Higher Secondary School</p></div></li>
+  </ol>
+</div>
+</section>
+
+<section id="contact" class="block contact shell scene flip" data-section="contact">
+<aside class="guide-panel " aria-label="Byte narration"><div class="byte guide-bot" aria-hidden="true"></div><button type="button" class="btn primary small byte-start" aria-expanded="false" aria-controls="byte-contact-controls" hidden>Click me to speak</button><div class="byte-controls" id="byte-contact-controls" role="group" aria-label="Byte playback" hidden><button type="button" class="btn ghost small" data-byte-stop>Stop</button><button type="button" class="btn primary small" data-byte-restart>Start over</button></div><p class="byte-audio-note sr-only" role="status"></p></aside>
+<div class="scene-copy">
+  <h2>Let's build something meaningful.</h2>
+  <p class="lead" data-byte-copy="contact">He is open to AI engineering internships, entry-level roles, and project collaborations. Reach him by email or LinkedIn, or see his code on GitHub.</p>
+  <a class="mailbig" href="mailto:vivekamar88@gmail.com">vivekamar88@gmail.com</a>
+  <div class="hero-actions">
+    <a class="btn primary" href="mailto:vivekamar88@gmail.com"><span class="icon" data-icon="mail"></span>Send an email</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/amarnath--v" target="_blank" rel="noopener"><span class="icon" data-icon="linkedin"></span>LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/amamarnath" target="_blank" rel="noopener"><span class="icon" data-icon="github"></span>GitHub</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="shell"><span>© 2026 Amarnath V</span><span>AI engineering, Coimbatore, India</span><a href="#home">Back to top</a></footer>
+<script type="module" src="js/main.js?v=6"></script>
+</body>
+</html>

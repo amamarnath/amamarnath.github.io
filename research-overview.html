@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byte explains the Deep Research Agent</title><meta name="theme-color" content="#d4edfc">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/sky.css"><link rel="stylesheet" href="css/byte-tour.css?v=6">
+</head><body><main class="shell overview-page">
+<a class="btn ghost small" href="./#projects">&larr; Back to projects</a>
+<p class="overview-kicker">Byte's project breakdown</p>
+<h1>From question to checked answer</h1>
+<p class="lead">A short animated walkthrough of Amar's Deep Research Agent, narrated by Byte.</p>
+<div class="overview-controls"><button id="overview-play" class="btn primary" type="button">Play with sound</button><span id="overview-status" role="status"></span></div>
+<video class="overview-film" controls playsinline preload="metadata" poster="media/byte-research.png?v=6" aria-label="Byte explains the Deep Research Agent">
+<source src="media/byte-research.webm?v=6" type="video/webm">
+<track kind="captions" src="media/byte-research.vtt" srclang="en" label="English">
+</video>
+<div class="overview-copy">
+<p>This is an illustrated example, not a live run. The citation review checks whether the collected sources support a claim. It isn't independent fact-checking.</p>
+<details class="guide-transcript"><summary>Read the video transcript</summary>
+<ol>
+<li><strong>Plan:</strong> The agent starts with your question, decides how deeply to research it, and splits it into smaller searches.</li>
+<li><strong>Collect:</strong> Next it collects passages from public sources. Each useful passage gets an ID so the agent can cite it later.</li>
+<li><strong>Check:</strong> Here is the important bit. When a draft claim goes further than its source, the agent drops that claim instead of publishing it.</li>
+<li><strong>Report:</strong> The final answer keeps the supported findings and links back to their evidence. So you can check the sources for yourself.</li>
+</ol></details>
+</div></main><script type="module" src="js/overview.js?v=4"></script></body></html>

@@ -1,0 +1,73 @@
+
+html { scroll-behavior: auto !important; }
+.narration-controls { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left)); z-index: 15; max-width: min(58vw, 285px); }
+.narration-controls .btn { box-shadow: 0 6px 24px #21447033; }
+.narration-controls p { margin: 5px 0 0; padding: 4px 8px; background: #f3fbff; color: #193451; border-radius: 8px; font-size: .78rem; }
+.narration-controls p:empty { display: none; }
+.guide-transcript { color: inherit; font-size: .92rem; }
+.guide-transcript summary { cursor: pointer; font-weight: 700; }
+.guide-transcript p { margin-top: .6rem; }
+.guide-bot .b-arm-l { transform-origin: 45px 154px; }
+.guide-bot .b-arm-r { transform-origin: 155px 154px; }
+.guide-bot .b-head { transform-origin: 100px 111px; }
+.guide-bot .byte-svg { overflow: visible; }
+.byte-act[data-action="wave"] .b-arm-r { animation: byte-wave 1.35s ease backwards; }
+.byte-act[data-action="peek"] .b-head { animation: byte-peek 1.35s ease backwards; }
+.byte-act[data-action="rocket"] .byte-svg { animation: byte-rocket 1.15s ease backwards; }
+.byte-act[data-action="juggle"] .b-arm-l { animation: byte-wave 1.4s ease backwards reverse; }
+.byte-act[data-action="juggle"] .b-arm-r { animation: byte-wave 1.4s .2s ease backwards; }
+.byte-act[data-action="salute"] .b-arm-l { animation: byte-salute 1.25s ease backwards; }
+.byte-act[data-action="dance"] .byte-svg { animation: byte-dance 1.45s ease backwards; }
+.guide-card.launching { animation: byte-launch .42s ease-in both; }
+@keyframes byte-wave { 0%,100% { transform:rotate(0); } 18%,49%,75% { transform:rotate(-140deg); } 34%,62% { transform:rotate(-106deg); } }
+@keyframes byte-peek { 0%,100% {transform:translateY(0) rotate(0);} 24% {transform:translateY(14px) rotate(0);} 48%,76% {transform:translateY(-7px) rotate(19deg);} }
+@keyframes byte-rocket { 0%,100% {transform:translateY(0) rotate(0);} 20% {transform:translateY(13px) scaleY(.84);} 56% {transform:translateY(-35px) rotate(-17deg);} 78% {transform:translateY(4px) rotate(10deg);} }
+@keyframes byte-salute { 0%,100% {transform:rotate(0);} 25%,75% {transform:rotate(152deg);} }
+@keyframes byte-dance { 0%,100% {transform:rotate(0);} 20%,60% {transform:translate(-9px,-9px) rotate(-13deg);} 40%,80% {transform:translate(9px,-9px) rotate(13deg);} }
+@keyframes byte-launch { to { opacity:0; transform: translateY(-18px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) {
+ .guide-bot .byte-svg,.guide-bot .b-head,.guide-bot .b-arm,.guide-card.launching { animation: none !important; }
+}
+.overview-page { padding-block: clamp(24px,6vw,76px); min-height: 100vh; }
+.overview-page h1 { margin: .25em 0; font-size: clamp(2.2rem,6vw,4.6rem); }
+.overview-kicker { margin-top: 2rem; color: #194687; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.overview-film { display: block; margin: 1.5rem 0; width: 100%; aspect-ratio: 16/9; border: 1px solid #a7cee9; border-radius: 18px; overflow: hidden; background:#081c37; box-shadow: 0 16px 35px #365b8e34; }
+.overview-copy { max-width: 75ch; }
+
+.guide-narration { color: #213657; font-size: .94rem; line-height: 1.52; margin: .35rem 0 .2rem; }
+.guide-question + .guide-actions { margin-bottom: .55rem; }
+.overview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.25rem; }
+.overview-controls [role="status"] { color: #263f62; font-size: .9rem; }
+/* Byte speaks from the slide itself, without a second copy in a speech bubble. */
+.guide-panel { display:flex; flex-direction:column; gap:.55rem; align-items:center; justify-content:center; }
+.guide-panel .guide-bot { pointer-events:none; width:min(160px,100%); }
+.guide-panel.guide-hero .guide-bot { width:min(220px,100%); }
+.byte-controls { display:flex; gap:.38rem; flex-wrap:wrap; justify-content:center; }
+.byte-controls[hidden], .byte-start[hidden] { display:none; }
+.byte-audio-note:not(.sr-only) { margin:0; max-width:24ch; text-align:center; color:#244465; font-size:.82rem; }
+[data-byte-video] { margin-top:.7rem; }
+@media(max-width:620px){.guide-panel .guide-bot,.guide-panel.guide-hero .guide-bot {width:min(110px,100%)}}
+
+/* Goofy pearl blossom: the same face is used on the tour and in the film. */
+.guide-panel .guide-bot { width:min(238px,100%); }
+.guide-panel.guide-hero .guide-bot { width:min(330px,100%); }
+.guide-bot::before { inset:0% -4% 1%; background:radial-gradient(ellipse,#fff9 0%,#a4ccff55 48%,transparent 73%); }
+.guide-bot .blossom-svg { filter:drop-shadow(0 11px 18px #536da323); transform-origin:50% 52%; }
+.blossom-body { transform-origin:110px 115px; animation:pearl-float 4s ease-in-out infinite; }
+.blossom-gaze { transform:translate(var(--gaze-x,0px),var(--gaze-y,0px)); }
+.blossom-eye { transform-box:fill-box; transform-origin:center; transition:transform 95ms ease; }
+.goofy-blink .blossom-eye,.goofy-wink .blossom-eye-left { transform:scaleY(.1); }
+.goofy-wink .blossom-eye-right { transform:scale(1.05); }
+.blossom-talking { opacity:0; transform-box:fill-box; transform-origin:center; transform:scaleY(var(--talk,.62)); }
+.byte[data-state="speaking"] .blossom-talking { opacity:1; }
+.byte[data-state="speaking"] .blossom-smirk { opacity:0; }
+.byte-act[data-action="wave"] .blossom-svg { animation:pearl-wave .94s ease; }
+.byte-act[data-action="peek"] .blossom-svg { animation:byte-peek 1.2s ease; }
+.byte-act[data-action="juggle"] .blossom-svg { animation:pearl-squish 1.15s ease; }
+.byte-act[data-action="salute"] .blossom-svg { animation:pearl-nod .96s ease; }
+@keyframes pearl-float { 0%,100% {transform:translateY(0) rotate(-2deg)} 50% {transform:translateY(-7px) rotate(2deg)} }
+@keyframes pearl-wave { 0%,100% {transform:rotate(0)} 28%,68% {transform:translateY(-8px) rotate(13deg)} 47%,83% {transform:rotate(-9deg)} }
+@keyframes pearl-squish { 0%,100% {transform:scale(1)} 27% {transform:scale(1.09,.83)} 55% {transform:translateY(-14px) scale(.92,1.09)} 77% {transform:scale(1.04,.95)} }
+@keyframes pearl-nod { 0%,100% {transform:rotate(0)} 29% {transform:rotate(-14deg)} 56% {transform:rotate(10deg)} 75% {transform:rotate(-4deg)} }
+@media(max-width:620px){.guide-panel .guide-bot {width:min(150px,100%)}.guide-panel.guide-hero .guide-bot {width:min(195px,100%)}}
+@media (prefers-reduced-motion: reduce){.blossom-body,.guide-bot .blossom-svg {animation:none!important}.blossom-eye{transition:none}}

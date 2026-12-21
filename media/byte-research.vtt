@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:06.630
+The agent starts with your question, decides how deeply to research it, and splits it into smaller searches.
+
+00:00:07.010 --> 00:00:14.020
+Next it collects passages from public sources. Each useful passage gets an ID so the agent can cite it later.
+
+00:00:14.400 --> 00:00:22.670
+Here is the important bit. When a draft claim goes further than its source, the agent drops that claim instead of publishing it.
+
+00:00:23.050 --> 00:00:29.780
+The final answer keeps the supported findings and links back to their evidence. So you can check the sources for yourself.
