@@ -1,5 +1,5 @@
 import { renderIcons } from "./icons.js";
-import { mountGuides } from "./guide.js?v=6";
+import { mountGuides } from "./guide.js?v=7";
 import { initResearchDemo } from "./research-demo.js";
 
 const $ = id => document.getElementById(id);

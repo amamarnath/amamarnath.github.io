@@ -1,3 +1,5 @@
+import { clip as homeClip } from "./byte-clip-home.mjs?v=7";
+const clips = new Map([["home",homeClip]]);
 
 import { mountByte, byte } from "./byte.js?v=6";
 import { clipName, normalizeLine } from "./clip-name.mjs";
@@ -18,6 +20,15 @@ export function mountGuides({apiBase=""}={}) {
     const note = section.querySelector(".byte-audio-note");
     const text = normalizeLine(section.querySelector("[data-byte-copy]").textContent);
     const entry = { id, section, bot, start, controls, note, text };
+    if (id === "home") {
+      start.disabled = false;
+    } else if (id !== "contact") {
+      start.textContent = "Loading Byte...";
+      entry.preparing = import("./byte-clip-" + id + ".mjs?v=7")
+        .then(({clip}) => { clips.set(id,clip); })
+        .catch(() => {})
+        .finally(() => {start.disabled=false;start.textContent="Click me to speak";});
+    }
     mountByte(bot);
     bot.dataset.action = action;
     start.addEventListener("click", () => {
@@ -74,7 +85,18 @@ export function mountGuides({apiBase=""}={}) {
     entry.start.setAttribute("aria-expanded", "true");
     entry.controls.hidden = false;
     message(entry, "Preparing narration.");
-    audio.src = "./media/" + clipName(entry.id, entry.text);
+    if (entry.preparing && !clips.has(entry.id)) {
+      await entry.preparing;
+      if (token !== t) return;
+    }
+    const clip = clips.get(entry.id);
+    const name = clipName(entry.id, entry.text);
+    if (clip?.name === name && audio.canPlayType("audio/mpeg")) {
+      const data = atob(clip.base64);
+      const decoded = Uint8Array.from(data, c => c.charCodeAt(0));
+      blob = URL.createObjectURL(new Blob([decoded], {type:"audio/mpeg"}));
+      audio.src = blob;
+    } else audio.src = "./media/" + name;
     try {
       try {
         await audio.play();
